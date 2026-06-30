@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resume Profile - Job Command Centre</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#777587",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-tint": "#4d44e3",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-error": "#ffffff",
+                        "secondary": "#565e74",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container": "#eceef0",
+                        "error": "#ba1a1a",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-variant": "#e0e3e5",
+                        "primary": "#3525cd",
+                        "on-primary-container": "#dad7ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "primary-container": "#4f46e5",
+                        "on-surface-variant": "#464555",
+                        "on-background": "#191c1e",
+                        "surface-dim": "#d8dadc",
+                        "secondary-container": "#dae2fd",
+                        "surface": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-container": "#ffd2be",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-container": "#5c647a",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-container": "#a44100",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed": "#351000",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-secondary-fixed": "#131b2e",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-surface": "#191c1e",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "tertiary": "#7e3000",
+                        "outline-variant": "#c7c4d8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "40px",
+                        "lg": "24px",
+                        "gutter": "20px",
+                        "container-max": "1200px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom scrollbar for textareas */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d8dadc;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c7c4d8;
+        }
+        
+        /* Input focus effects */
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #3525cd;
+            box-shadow: 0 0 0 2px rgba(53, 37, 205, 0.2);
+        }
+        
+        /* Chip hover effect */
+        .skill-chip:hover {
+            background-color: #e2dfff;
+        }
+        
+        /* Toast animation */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-enter {
+            animation: slideUp 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-lowest dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline-variant flex flex-col py-lg px-md gap-sm z-40 hidden md:flex">
+<!-- Header -->
+<div class="flex items-center gap-sm mb-lg px-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+                JC
+            </div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Command Centre</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Career Tracker</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full py-2 px-4 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors mb-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            + New Entry
+        </button>
+<!-- Main Navigation -->
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-md px-md py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-all active:opacity-80 transition-opacity rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-all active:opacity-80 transition-opacity rounded-lg" href="#">
+<span class="material-symbols-outlined">work</span>
+<span class="font-body-md text-body-md">Applications</span>
+</a>
+<a class="flex items-center gap-md px-md py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-all active:opacity-80 transition-opacity rounded-lg" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-body-md text-body-md">Interviews</span>
+</a>
+<a class="flex items-center gap-md px-md py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-all active:opacity-80 transition-opacity rounded-lg" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+</nav>
+<!-- Footer Navigation -->
+<nav class="space-y-xs mt-auto pt-md border-t border-surface-variant">
+<!-- Settings is ACTIVE based on intent (Resume Profile Settings) -->
+<a class="flex items-center gap-md px-md py-2 bg-secondary-container dark:bg-secondary-container text-on-secondary-container font-semibold rounded-lg active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-all active:opacity-80 transition-opacity rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Help</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-60 min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 md:left-60 w-full md:w-[calc(100%-15rem)] z-50 flex justify-between items-center px-lg h-16 max-w-container-max mx-auto bg-surface-container-lowest dark:bg-surface-container-lowest border-b border-outline-variant dark:border-outline-variant shadow-sm dark:shadow-none">
+<div class="flex items-center gap-md">
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface hidden md:block">
+                    Job Command Centre
+                </div>
+</div>
+<div class="flex items-center gap-md">
+<button class="px-4 py-2 bg-surface text-primary border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors hidden sm:block">
+                    + Add Application
+                </button>
+<!-- Active TopNav Tab -->
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md hidden sm:block hover:bg-surface-container-low transition-colors px-2" href="#">
+                    Resume Profile
+                </a>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors active:scale-95 transition-transform">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Canvas / Form Area -->
+<main class="flex-1 pt-24 pb-lg px-md sm:px-lg overflow-y-auto w-full max-w-3xl mx-auto mt-4">
+<!-- Header Section -->
+<div class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Resume Profile</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    This information is used by the AI to analyze job fit and generate outreach messages.
+                </p>
+</div>
+<!-- Form Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-lg sm:p-xl space-y-xl">
+<!-- Target Roles Field -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-sm" for="targetRoles">Target roles</label>
+<input class="form-input w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface transition-all placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary" id="targetRoles" placeholder="e.g., Senior Product Designer, UX Lead" type="text" value="Senior Frontend Engineer"/>
+<p class="mt-2 font-label-sm text-label-sm text-on-surface-variant">Separate multiple titles with commas.</p>
+</div>
+<!-- Paste Resume Text Field -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-sm" for="resumeText">Paste your resume text</label>
+<div class="relative">
+<textarea class="form-textarea w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface transition-all placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary resize-y" id="resumeText" placeholder="Paste the raw text of your current resume here..." rows="12"></textarea>
+<!-- Floating Action inside textarea (optional enhancement) -->
+<button class="absolute bottom-4 right-4 p-2 bg-surface-container-high hover:bg-surface-variant text-on-surface rounded-md transition-colors flex items-center gap-1 font-label-sm text-label-sm border border-outline-variant shadow-sm" title="Clear text">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+                            Clear
+                        </button>
+</div>
+<p class="mt-2 font-label-sm text-label-sm text-on-surface-variant">Don't worry about formatting. The AI will parse the raw content.</p>
+</div>
+<!-- Key Skills Field (Tag Input Style) -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-sm">Key skills</label>
+<div class="p-3 bg-surface border border-outline-variant rounded-lg focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all flex flex-wrap gap-2 items-center min-h-[48px]">
+<!-- Existing Chips -->
+<div class="skill-chip flex items-center gap-1 bg-surface-container-high text-on-surface px-3 py-1.5 rounded-full font-label-md text-label-md transition-colors border border-outline-variant">
+                            React
+                            <button class="text-on-surface-variant hover:text-error transition-colors focus:outline-none">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<div class="skill-chip flex items-center gap-1 bg-surface-container-high text-on-surface px-3 py-1.5 rounded-full font-label-md text-label-md transition-colors border border-outline-variant">
+                            TypeScript
+                            <button class="text-on-surface-variant hover:text-error transition-colors focus:outline-none">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<div class="skill-chip flex items-center gap-1 bg-surface-container-high text-on-surface px-3 py-1.5 rounded-full font-label-md text-label-md transition-colors border border-outline-variant">
+                            UI Design
+                            <button class="text-on-surface-variant hover:text-error transition-colors focus:outline-none">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<div class="skill-chip flex items-center gap-1 bg-surface-container-high text-on-surface px-3 py-1.5 rounded-full font-label-md text-label-md transition-colors border border-outline-variant">
+                            Tailwind CSS
+                            <button class="text-on-surface-variant hover:text-error transition-colors focus:outline-none">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<!-- Input for new tag -->
+<input class="flex-1 bg-transparent border-none outline-none font-body-md text-body-md text-on-surface placeholder:text-outline min-w-[150px] p-0 focus:ring-0" placeholder="Type a skill and press Enter..." type="text"/>
+</div>
+</div>
+<!-- Experience Summary Field -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-sm" for="expSummary">Experience summary</label>
+<textarea class="form-textarea w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface transition-all placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary resize-y" id="expSummary" placeholder="Write a short professional bio highlighting your unique value proposition." rows="4"></textarea>
+</div>
+</div>
+<!-- Action Area -->
+<div class="mt-xl flex justify-end items-center gap-md">
+<span class="font-label-md text-label-md text-primary opacity-0 transition-opacity" id="saveStatus">Changes saved successfully.</span>
+<button class="px-6 py-3 bg-surface text-on-surface border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors focus:outline-none focus:ring-2 focus:ring-outline-variant" type="button">
+                    Cancel
+                </button>
+<button class="px-6 py-3 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background flex items-center gap-2" id="saveBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                    Save Profile
+                </button>
+</div>
+</main>
+</div>
+<!-- Optional Success Toast (hidden by default, used for interaction demo) -->
+<div class="fixed bottom-lg right-lg bg-surface-container-lowest border-l-4 border-primary shadow-[0px_4px_12px_rgba(0,0,0,0.05)] rounded-r-lg p-md flex items-start gap-md hidden z-50 max-w-sm" id="toast">
+<span class="material-symbols-outlined text-primary fill">check_circle</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Profile Updated</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Your resume information has been saved and AI analysis is running.</p>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface ml-auto" id="closeToast">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<script>
+        // Simple interaction for Save button to show toast
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            const btn = this;
+            const originalText = btn.innerHTML;
+            
+            // Loading state
+            btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">sync</span> Saving...';
+            btn.disabled = true;
+            btn.classList.add('opacity-80');
+
+            // Simulate API call
+            setTimeout(() => {
+                // Restore button
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-80');
+                
+                // Show inline status
+                const status = document.getElementById('saveStatus');
+                status.classList.remove('opacity-0');
+                setTimeout(() => status.classList.add('opacity-0'), 3000);
+
+                // Show toast
+                const toast = document.getElementById('toast');
+                toast.classList.remove('hidden');
+                toast.classList.add('toast-enter');
+                
+                // Auto hide toast
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('toast-enter');
+                }, 4000);
+            }, 800);
+        });
+
+        // Close toast manually
+        document.getElementById('closeToast').addEventListener('click', function() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('hidden');
+            toast.classList.remove('toast-enter');
+        });
+    </script>
+</body></html>

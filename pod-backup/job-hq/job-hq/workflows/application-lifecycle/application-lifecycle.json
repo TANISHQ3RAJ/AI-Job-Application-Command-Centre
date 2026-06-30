@@ -1,0 +1,164 @@
+{
+  "description": "Routes table events to the correct agent: jd_parser on INSERT, interview_prepper on status\u2192Interviewing",
+  "edges": [
+    {
+      "id": "e1",
+      "label": "no match (default)",
+      "source": "route",
+      "target": "end"
+    },
+    {
+      "id": "e2",
+      "label": null,
+      "source": "route",
+      "target": "run_jd_parser"
+    },
+    {
+      "id": "e3",
+      "label": null,
+      "source": "route",
+      "target": "run_interview_prepper"
+    },
+    {
+      "id": "e4",
+      "label": null,
+      "source": "run_jd_parser",
+      "target": "end"
+    },
+    {
+      "id": "e5",
+      "label": null,
+      "source": "run_interview_prepper",
+      "target": "write_notes"
+    },
+    {
+      "id": "e6",
+      "label": null,
+      "source": "write_notes",
+      "target": "end"
+    }
+  ],
+  "icon_url": null,
+  "mode": "GLOBAL",
+  "name": "application-lifecycle",
+  "nodes": [
+    {
+      "config": {
+        "rules": [
+          {
+            "condition": "start.metadata.operation == 'INSERT'",
+            "next_node_id": "run_jd_parser"
+          },
+          {
+            "condition": "start.payload.jd_text != null",
+            "next_node_id": "run_jd_parser"
+          },
+          {
+            "condition": "start.payload.status_text == 'Interviewing'",
+            "next_node_id": "run_interview_prepper"
+          }
+        ]
+      },
+      "id": "route",
+      "label": "INSERT or Interviewing?",
+      "position": null,
+      "type": "DECISION"
+    },
+    {
+      "config": {
+        "agent_name": "jd_parser",
+        "input_mapping": {
+          "jd_text": {
+            "optional": true,
+            "type": "expression",
+            "value": "start.payload.jd_text"
+          },
+          "record_id": {
+            "optional": false,
+            "type": "expression",
+            "value": "start.metadata.record_id"
+          }
+        }
+      },
+      "id": "run_jd_parser",
+      "label": "Parse job description",
+      "position": null,
+      "type": "AGENT"
+    },
+    {
+      "config": {
+        "agent_name": "interview_prepper",
+        "input_mapping": {
+          "jd_seniority": {
+            "optional": true,
+            "type": "expression",
+            "value": "start.payload.jd_seniority"
+          },
+          "jd_skills": {
+            "optional": true,
+            "type": "expression",
+            "value": "start.payload.jd_skills"
+          },
+          "jd_text": {
+            "optional": true,
+            "type": "expression",
+            "value": "start.payload.jd_text"
+          },
+          "record_id": {
+            "optional": false,
+            "type": "expression",
+            "value": "start.metadata.record_id"
+          },
+          "status_text": {
+            "optional": false,
+            "type": "expression",
+            "value": "start.payload.status_text"
+          }
+        }
+      },
+      "id": "run_interview_prepper",
+      "label": "Generate interview prep",
+      "position": null,
+      "type": "AGENT"
+    },
+    {
+      "config": {
+        "function_name": "write_interview_notes",
+        "input_mapping": {
+          "notes": {
+            "optional": false,
+            "type": "expression",
+            "value": "run_interview_prepper.answer"
+          },
+          "record_id": {
+            "optional": false,
+            "type": "expression",
+            "value": "start.metadata.record_id"
+          }
+        }
+      },
+      "id": "write_notes",
+      "label": "Write interview notes to DB",
+      "position": null,
+      "type": "FUNCTION"
+    },
+    {
+      "config": {},
+      "id": "end",
+      "label": "Done",
+      "position": null,
+      "type": "END"
+    }
+  ],
+  "start": {
+    "config": {
+      "operations": [
+        "INSERT",
+        "UPDATE"
+      ],
+      "table_name": "applications"
+    },
+    "type": "DATASTORE_EVENT"
+  },
+  "visibility": "POD"
+}

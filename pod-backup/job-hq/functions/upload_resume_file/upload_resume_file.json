@@ -1,0 +1,16 @@
+{
+  "code": {
+    "$file": "code.py"
+  },
+  "code_hash": "3e2560233dfc724a5f3581e41df193b6cd971fda1f4811b56c98e47a69380e15",
+  "config": null,
+  "description": "Upload a resume file to the user's /me/resume/ directory in the pod's file system. Accepts base64-encoded file data.",
+  "icon_url": null,
+  "name": "upload_resume_file",
+  "permissions": {
+    "grants": []
+  },
+  "python_packages": [],
+  "type": "API",
+  "visibility": "POD"
+}

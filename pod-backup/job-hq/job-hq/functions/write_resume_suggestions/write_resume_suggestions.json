@@ -1,0 +1,26 @@
+{
+  "code": {
+    "$file": "code.py"
+  },
+  "code_hash": "3a9b25cde3e4b53fb39c26a4a2c9c8bf977e5fefb9971591e22572783a1dd619",
+  "config": null,
+  "description": "Writes resume suggestions to the applications table.",
+  "icon_url": null,
+  "name": "write_resume_suggestions",
+  "permissions": {
+    "grants": [
+      {
+        "permission_ids": [
+          "datastore.record.read",
+          "datastore.record.write",
+          "datastore.table.read"
+        ],
+        "resource_name": "applications",
+        "resource_type": "datastore_table"
+      }
+    ]
+  },
+  "python_packages": [],
+  "type": "API",
+  "visibility": "POD"
+}

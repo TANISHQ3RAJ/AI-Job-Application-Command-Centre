@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Application Detail Panel - Job Command Centre</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed": "#351000",
+                        "primary": "#3525cd",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#dae2fd",
+                        "on-surface-variant": "#464555",
+                        "inverse-primary": "#c3c0ff",
+                        "on-surface": "#191c1e",
+                        "tertiary": "#7e3000",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "tertiary-container": "#a44100",
+                        "secondary": "#565e74",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container-low": "#f2f4f6",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-tint": "#4d44e3",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-container": "#5c647a",
+                        "on-primary-container": "#dad7ff",
+                        "inverse-surface": "#2d3133",
+                        "primary-container": "#4f46e5",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "secondary-container": "#dae2fd",
+                        "tertiary-fixed": "#ffdbcc",
+                        "background": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "surface": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-background": "#191c1e",
+                        "outline": "#777587",
+                        "surface-container": "#eceef0",
+                        "outline-variant": "#c7c4d8",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-secondary": "#ffffff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "20px",
+                        "xl": "40px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "container-max": "1200px",
+                        "base": "4px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"]
+                    },
+                    fontSize: {
+                        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "label-sm": ["11px", { lineHeight: "14px", fontWeight: "500" }],
+                        "display": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen">
+<!-- Top Navigation (Shell) -->
+<nav class="bg-surface-container-lowest fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg h-16 max-w-container-max mx-auto shadow-sm border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Job Command Centre</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-primary hover:bg-surface-container-low transition-colors px-4 py-2 rounded-lg font-label-md text-label-md active:scale-95 transition-transform">+ Add Application</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-4 py-2 rounded-lg font-label-md text-label-md active:scale-95 transition-transform">Resume Profile</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- Sidebar Navigation (Shell) -->
+<aside class="bg-surface-container-lowest fixed left-0 top-0 h-full w-60 border-r border-outline-variant flex flex-col py-lg px-md gap-sm z-40 mt-16 hidden md:flex">
+<div class="mb-6 px-2">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Command Centre</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Career Tracker</p>
+</div>
+<button class="bg-primary text-on-primary rounded-lg py-2 px-4 font-label-md text-label-md w-full mb-4 hover:bg-primary-container active:scale-95 transition-all text-left flex items-center justify-center gap-2">
+             + New Entry
+         </button>
+<div class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-all rounded-lg font-label-md text-label-md active:opacity-80" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+                 Dashboard
+             </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-secondary-container text-on-secondary-container font-semibold rounded-lg font-label-md text-label-md active:opacity-80" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">work</span>
+                 Applications
+             </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-all rounded-lg font-label-md text-label-md active:opacity-80" href="#">
+<span class="material-symbols-outlined text-lg">event_available</span>
+                 Interviews
+             </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-all rounded-lg font-label-md text-label-md active:opacity-80" href="#">
+<span class="material-symbols-outlined text-lg">bar_chart</span>
+                 Analytics
+             </a>
+</div>
+<div class="mt-auto flex flex-col gap-1 border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-all rounded-lg font-label-md text-label-md active:opacity-80" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+                 Settings
+             </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-all rounded-lg font-label-md text-label-md active:opacity-80" href="#">
+<span class="material-symbols-outlined text-lg">help</span>
+                 Help
+             </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-60 mt-16 p-lg max-w-container-max">
+<!-- Header -->
+<div class="mb-lg flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<button aria-label="Back to dashboard" class="mt-1 p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<div class="flex items-center gap-3 mb-1 flex-wrap">
+<h1 class="font-headline-lg text-headline-lg text-on-surface m-0 flex items-center gap-2">
+                            Stripe 
+                            <span class="text-on-surface-variant font-normal">/</span>
+                            Frontend Engineer Intern
+                        </h1>
+</div>
+<div class="flex items-center gap-3 mt-2 flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-md text-label-md bg-amber-100 text-amber-800 border border-amber-200">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                            Interviewing
+                        </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-md text-label-md bg-red-50 text-red-700 border border-red-100">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">flag</span>
+                            High Priority
+                        </span>
+</div>
+</div>
+</div>
+<div class="flex gap-2 ml-12 md:ml-0">
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low px-4 py-2 rounded-lg font-label-md text-label-md transition-colors shadow-sm">
+                    Edit Details
+                </button>
+</div>
+</div>
+<!-- Meta Details Row (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-lg">
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-md shadow-sm flex items-center gap-3 relative overflow-hidden group hover:border-primary/30 transition-colors">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-surface-container-highest group-hover:bg-primary/50 transition-colors"></div>
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">share</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-0.5">Source</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">Referral</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-md shadow-sm flex items-center gap-3 relative overflow-hidden group hover:border-primary/30 transition-colors">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-surface-container-highest group-hover:bg-primary/50 transition-colors"></div>
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-0.5">Applied Date</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">Oct 1, 2023</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-primary/20 p-md shadow-sm flex items-center gap-3 relative overflow-hidden group hover:border-primary/50 transition-colors bg-gradient-to-r from-surface-container-lowest to-primary/5">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">event</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-wider mb-0.5 font-semibold">Next Action</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">Technical Screen on Oct 14</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Left Column: JD -->
+<div class="lg:col-span-2 flex flex-col gap-lg">
+<!-- Collapsible JD Card -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+<button class="w-full flex items-center justify-between p-md bg-surface-container-lowest hover:bg-surface-container-low transition-colors text-left" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">description</span>
+<h3 class="font-headline-md text-headline-md text-on-surface m-0 text-base">Job Description</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant arrow transition-transform duration-200">expand_more</span>
+</button>
+<div class="p-md border-t border-outline-variant bg-surface-container-lowest">
+<div class="prose prose-sm max-w-none font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<p>We are looking for a Frontend Engineer Intern to join our Dashboard team. You will work with React, TypeScript, and Tailwind CSS to build world-class financial interfaces.</p>
+</div>
+<div class="mt-6">
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-3">Skills &amp; Requirements</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-md font-label-md text-label-md text-on-surface">React</span>
+<span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-md font-label-md text-label-md text-on-surface">TypeScript</span>
+<span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-md font-label-md text-label-md text-on-surface">Tailwind CSS</span>
+<span class="px-3 py-1 bg-surface-container-low border border-outline-variant rounded-md font-label-md text-label-md text-on-surface">Financial Systems</span>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Seniority:</span>
+<span class="px-2.5 py-1 bg-surface-container border border-outline-variant rounded-full font-label-md text-label-md text-on-surface inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">school</span>
+                                Internship
+                            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: AI Actions -->
+<div class="lg:col-span-1 flex flex-col gap-4">
+<h3 class="font-headline-md text-headline-md text-on-surface m-0 text-base mb-2 px-1">AI Assistant</h3>
+<div class="flex flex-col gap-3">
+<!-- Active State Button -->
+<button class="bg-primary-container text-on-primary-container rounded-lg py-3 px-4 font-label-md text-label-md w-full text-left flex items-center justify-between border border-primary/20 shadow-sm transition-all relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-100%] animate-[shimmer_2s_infinite]"></div>
+<span class="flex items-center gap-2 relative z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                            Analyze Resume Fit
+                        </span>
+<span class="material-symbols-outlined relative z-10 text-sm">expand_less</span>
+</button>
+<!-- Expanded AI Analysis Card -->
+<div class="bg-[#f3f1ff] rounded-lg border border-[#d6d0ff] p-md shadow-sm mt-[-8px] relative z-0 animate-[fadeIn_0.3s_ease-out]">
+<div class="flex items-center gap-2 mb-3 text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">spark</span>
+<h4 class="font-label-md text-label-md m-0">AI Analysis</h4>
+</div>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface-variant list-none pl-1">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span>
+<span>Your experience with React matches 90% of the job requirements.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-base mt-0.5">lightbulb</span>
+<span>The JD mentions 'financial interfaces'—highlight your Fintech project from your portfolio.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-base mt-0.5">add_circle</span>
+<span>Consider adding 'Unit Testing' to your skills list as it's a preferred qualification.</span>
+</li>
+</ul>
+</div>
+<button class="bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low rounded-lg py-3 px-4 font-label-md text-label-md w-full text-left flex items-center gap-2 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant">edit_note</span>
+                        Draft Outreach Message
+                    </button>
+<button class="bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low rounded-lg py-3 px-4 font-label-md text-label-md w-full text-left flex items-center gap-2 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant">psychology</span>
+                        View Interview Prep
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<style>
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body></html>

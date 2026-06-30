@@ -1,0 +1,7 @@
+{
+  "description": "AI Job Application Command Centre",
+  "name": "job-hq",
+  "public_slug": "job-hq",
+  "url": "https://job-hq.apps.lemma.work",
+  "visibility": "POD"
+}
